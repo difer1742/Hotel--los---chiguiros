@@ -118,5 +118,133 @@ public class HabitacionDAO {
 
     return habitaciones;
 }
-    
+            /*
+         * Buscar una habitación por ID.
+         */
+         public Habitacion buscarPorId(int idHabitacion){
+         
+         Habitacion habitacion = null;
+         
+         try{
+         
+                Connection con = Conexion.conectar();
+
+                String sql =
+                "SELECT * FROM habitaciones "
+                + "WHERE id_habitacion = ?";
+
+                PreparedStatement ps =
+                con.prepareStatement(sql);
+
+                ps.setInt(1, idHabitacion);
+
+                ResultSet rs =
+                ps.executeQuery();
+
+                if(rs.next()){
+
+                habitacion = new Habitacion();
+
+                habitacion.setIdHabitacion(
+                   rs.getInt("id_habitacion"));
+
+                habitacion.setNumeroHabitacion(
+                   rs.getString("numero_habitacion"));
+
+                habitacion.setTipo(
+                   rs.getString("tipo"));
+
+                habitacion.setPrecio(
+                   rs.getDouble("precio"));
+
+                habitacion.setEstado(
+                   rs.getString("estado"));
+            }
+         
+         }catch(Exception e){
+         
+                System.out.println(
+                "Error al buscar habitación: "+ e.getMessage());
+            }
+         
+         return habitacion;
+    } 
+        /*
+     * Actualiza los datos de una habitación.
+     */
+    public boolean actualizarHabitacion(Habitacion habitacion){
+
+        try{
+
+            Connection con =
+                    Conexion.conectar();
+
+            String sql =
+                    "UPDATE habitaciones "
+                    + "SET numero_habitacion = ?, "
+                    + "tipo = ?, "
+                    + "precio = ?, "
+                    + "estado = ? "
+                    + "WHERE id_habitacion = ?";
+
+            PreparedStatement ps =
+                    con.prepareStatement(sql);
+
+            ps.setString(1,
+                    habitacion.getNumeroHabitacion());
+
+            ps.setString(2,
+                    habitacion.getTipo());
+
+            ps.setDouble(3,
+                    habitacion.getPrecio());
+
+            ps.setString(4,
+                    habitacion.getEstado());
+
+            ps.setInt(5,
+                    habitacion.getIdHabitacion());
+
+            ps.executeUpdate();
+
+            return true;
+
+        }catch(Exception e){
+
+            System.out.println(
+                    "Error al actualizar habitación: "
+                    + e.getMessage());
+
+            return false;
+        }
+    }
+    public boolean eliminarHabitacion (Habitacion habitacion){
+
+        try{
+
+            Connection con =
+                    Conexion.conectar();
+
+            String sql =
+                    "DELETE FROM habitaciones "
+                    + "WHERE id_habitacion = ?";
+
+            PreparedStatement ps =
+                    con.prepareStatement(sql);
+
+            ps.setInt(1, habitacion.getIdHabitacion());
+
+            ps.executeUpdate();
+
+            return true;
+
+        }catch(Exception e){
+
+            System.out.println(
+                    "Error al eliminar habitación: "
+                    + e.getMessage());
+
+            return false;
+        }
+    }
 }

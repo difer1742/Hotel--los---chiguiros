@@ -83,9 +83,10 @@ public class HabitacionServlet extends HttpServlet {
 
         if(resultado){
 
-            response.getWriter().println(
-                    "<h1> ✅ Habitación registrada correctamente</h1>"
-            );
+            response.sendRedirect(
+                request.getContextPath()
+                + "/ListarHabitacionesServlet?mensaje=agregada");
+       
 
         }else{
 

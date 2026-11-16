@@ -127,3 +127,29 @@ body{
 .formulario button:hover{
     background:#34495e;
 }
+.acciones-superiores{
+    margin-bottom:20px;
+}
+
+.btn-nueva{
+
+    display:inline-block;
+
+    background:#27ae60;
+
+    color:white;
+
+    text-decoration:none;
+
+    padding:12px 18px;
+
+    border-radius:6px;
+
+    font-weight:bold;
+}
+
+.btn-nueva:hover{
+
+    background:#219150;
+
+}
