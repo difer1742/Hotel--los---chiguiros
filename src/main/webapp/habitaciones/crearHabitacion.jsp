@@ -1,3 +1,10 @@
+<%-- 
+    Document   : crearHabitacion
+    Created on : 16/11/2026, 7:00:37 p. m.
+    Author     : cdieg
+--%>
+
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <!--
 Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
@@ -54,6 +61,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit thi
         <main class="contenido">
 
             <h1>Registrar Habitación</h1>
+            
 
             <form class="formulario" action="../HabitacionServlet" method="post">
 
@@ -129,3 +137,4 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit thi
 
 </body>
 </html>
+
