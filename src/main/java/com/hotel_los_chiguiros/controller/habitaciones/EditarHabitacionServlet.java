@@ -2,14 +2,14 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package com.hotel_los_chiguiros.controller;
+package com.hotel_los_chiguiros.controller.habitaciones;
 
 /**
  *
  * @author cdieg
  */
-import com.hotel_los_chiguiros.dao.ClienteDAO;
-import com.hotel_los_chiguiros.model.Cliente;
+import com.hotel_los_chiguiros.dao.HabitacionDAO;
+import com.hotel_los_chiguiros.model.Habitacion;
 
 import java.io.IOException;
 
@@ -19,11 +19,10 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
+@WebServlet(name = "EditarHabitacionServlet",
+            urlPatterns = {"/EditarHabitacionServlet"})
 
-    @WebServlet(name = "EditarClienteServlet",
-            urlPatterns = {"/EditarClienteServlet"})
-
-public class EditarClienteServlet extends HttpServlet {
+public class EditarHabitacionServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest request,
@@ -33,24 +32,24 @@ public class EditarClienteServlet extends HttpServlet {
         int id = Integer.parseInt(
                 request.getParameter("id"));
 
-        ClienteDAO dao = new ClienteDAO();
+        HabitacionDAO dao = new HabitacionDAO();
 
-        Cliente cliente  =
+        Habitacion habitacion =
                 dao.buscarPorId(id);
 
-        if (cliente != null) {
+        if (habitacion != null) {
 
-            request.setAttribute("cliente", cliente);
+            request.setAttribute("habitacion", habitacion);
 
             request.getRequestDispatcher(
-                    "/cliente/EditarClientes.jsp")
+                    "/habitaciones/EditarHabitacion.jsp")
                     .forward(request, response);
 
         } else {
 
             response.sendRedirect(
                     request.getContextPath()
-                    + "/ListarClientesServlet");
+                    + "/ListarHabitacionesServlet");
         }
     }
     @Override
@@ -58,60 +57,58 @@ protected void doPost(HttpServletRequest request,
                       HttpServletResponse response)
         throws ServletException, IOException {
 
-    int idCliente =
+    int idHabitacion =
             Integer.parseInt(
                     request.getParameter(
-                            "idCliente"));
+                            "idHabitacion"));
 
-    String nombres =
+    String numeroHabitacion =
             request.getParameter(
-                    "nombres");
+                    "numeroHabitacion");
 
-    String apellidos =
+    String tipo =
             request.getParameter(
-                    "apellidos");
+                    "tipo");
 
-    String documento =
-            request.getParameter("documento");
-                    
+    double precio =
+            Double.parseDouble(
+                    request.getParameter(
+                            "precio"));
 
-    String telefono =
+    String estado =
             request.getParameter(
-                    "telefono");
-    
-    String correo =
-            request.getParameter("correo");
+                    "estado");
 
-    Cliente cliente =
-            new Cliente();
+    Habitacion habitacion =
+            new Habitacion();
 
-    cliente.setId_cliente(idCliente);
-            
+    habitacion.setIdHabitacion(
+            idHabitacion);
 
-    cliente.setNombres(nombres);
-            
+    habitacion.setNumeroHabitacion(
+            numeroHabitacion);
 
-    cliente.setApellidos(apellidos);
-            
+    habitacion.setTipo(
+            tipo);
 
-    cliente.setDocumento(documento);
-            
-    cliente.setTelefono(telefono);
-            
-    cliente.setCorreo(correo);
-    
-    ClienteDAO dao =
-            new ClienteDAO();
+    habitacion.setPrecio(
+            precio);
+
+    habitacion.setEstado(
+            estado);
+
+    HabitacionDAO dao =
+            new HabitacionDAO();
 
     boolean actualizado =
-            dao.actualizarCliente(
-                    cliente);
+            dao.actualizarHabitacion(
+                    habitacion);
 
     if(actualizado){
 
          response.sendRedirect(
             request.getContextPath()
-            + "/ListarClientesServlet?mensaje=actualizado");
+            + "/ListarHabitacionesServlet?mensaje=actualizado");
 
     }else{
 
@@ -120,5 +117,3 @@ protected void doPost(HttpServletRequest request,
     }
 }
 }
-
-

@@ -2,14 +2,14 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package com.hotel_los_chiguiros.controller;
+package com.hotel_los_chiguiros.controller.clientes;
 
 /**
  *
  * @author cdieg
  */
 import com.hotel_los_chiguiros.dao.ClienteDAO;
-import com.hotel_los_chiguiros.dao.HabitacionDAO;
+import com.hotel_los_chiguiros.model.Cliente;
 
 import java.io.IOException;
 
@@ -19,30 +19,31 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-@WebServlet("/CrearReservaServlet")
-public class CrearReservaServlet extends HttpServlet {
+@WebServlet("/EliminarClientesServlet")
+public class EliminarClientesServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest request,
                          HttpServletResponse response)
             throws ServletException, IOException {
 
-        ClienteDAO clienteDAO =
+        int id =
+                Integer.parseInt(
+                        request.getParameter("id"));
+
+        Cliente cliente =
+                new Cliente();
+
+        cliente.setId_cliente(id);
+
+        ClienteDAO dao =
                 new ClienteDAO();
 
-        HabitacionDAO habitacionDAO =
-                new HabitacionDAO();
+        dao.eliminarCliente(cliente);
 
-        request.setAttribute(
-                "clientes",
-                clienteDAO.listarClientes());
-
-        request.setAttribute(
-                "habitaciones",
-                habitacionDAO.listarHabitaciones());
-
-        request.getRequestDispatcher(
-                "/reservas/CrearReserva.jsp")
-                .forward(request, response);
+        response.sendRedirect(
+                request.getContextPath()
+                + "/ListarClientesServlet?mensaje=eliminado");
     }
 }
+

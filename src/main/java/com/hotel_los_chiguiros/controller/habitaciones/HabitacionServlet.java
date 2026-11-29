@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package com.hotel_los_chiguiros.controller;
+package com.hotel_los_chiguiros.controller.habitaciones;
 
 import com.hotel_los_chiguiros.dao.HabitacionDAO;
 import com.hotel_los_chiguiros.model.Habitacion;
