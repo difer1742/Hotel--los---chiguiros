@@ -14,7 +14,8 @@
     <title>Listado de Habitaciones</title>
 
     <link rel="stylesheet"
-      href="<%= request.getContextPath() %>/css/dashboard.css"></head>
+      href="<%= request.getContextPath() %>/css/dashboard.css">
+</head>
 
 <body>
 
@@ -33,7 +34,7 @@
                 </li>
 
                 <li>
-                    <a href="<%= request.getContextPath() %>/habitaciones/crearHabitacion.html">
+                    <a href="<%= request.getContextPath() %>/habitaciones/crearHabitacion.jsp">
                         Nueva Habitación
                     </a>
                 </li>
@@ -80,7 +81,7 @@
                     %>
             <div class="acciones-superiores">
 
-                <a href="<%= request.getContextPath() %>/habitaciones/crearHabitacion.html" class="btn-nueva">
+                <a href="<%= request.getContextPath() %>/habitaciones/crearHabitacion.jsp" class="btn-nueva">
                     ➕ Nueva Habitación
                 </a>
 
