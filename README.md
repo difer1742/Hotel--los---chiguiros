@@ -1,244 +1,441 @@
-# Hotel--los---chiguiros
+# 🏨 Hotel Los Chigüiros
 
-Sistema web de gestión hotelera orientado a la administración de reservas, huéspedes, habitaciones y personal del Hotel Los Chigüiros, ubicado en la Vereda Pompeya, Villavicencio - Meta.
+Sistema web de gestión hotelera desarrollado para optimizar los procesos administrativos del Hotel Los Chigüiros, ubicado en la Vereda Pompeya, Villavicencio (Meta), Colombia.
 
-El proyecto busca mejorar los procesos administrativos internos del hotel y ofrecer una plataforma digital moderna para sus clientes, permitiendo gestionar información de reservas, empleados, habitaciones y usuarios mediante una aplicación web construida en Java.
+El sistema permite gestionar clientes, habitaciones, reservas y usuarios mediante una aplicación web basada en Java utilizando arquitectura MVC.
 
-🚀 Tecnologías Utilizadas
-Java JDK 21
-Jakarta EE 10
-JSP (Java Server Pages)
-Servlets
-Apache NetBeans 25
-Eclipse GlassFish 7.1.1
-MySQL 8
-Maven
-HTML5
-CSS3
-JavaScript
-JDBC
-📋 Requisitos del Sistema
-Java JDK 21 o superior
-Apache NetBeans 25
-Eclipse GlassFish 7
-MySQL Server 8
-MySQL Workbench
-Maven
-⚙️ Instalación del Proyecto
-1. Clonar el repositorio
-git clone https://github.com/difer1742/Hotel--los---chiguiros.git
-Entrar al proyecto:
+---
 
-cd Hotel--los---chiguiros
-2. Abrir en NetBeans
-Abrir Apache NetBeans.
-Seleccionar:
-File → Open Project
-Buscar la carpeta:
-hotel_los_chiguiros
-3. Configurar GlassFish
-Agregar servidor:
+# 🎯 Objetivo del Proyecto
+
+Desarrollar una plataforma web que permita centralizar la información administrativa del hotel, facilitando la gestión de huéspedes, reservas y habitaciones, reduciendo procesos manuales y mejorando la organización de la información.
+
+---
+
+# 🚀 Tecnologías Utilizadas
+
+| Tecnología | Uso |
+| --- | --- |
+| Java JDK 21              | Lenguaje principal de desarrollo |
+| Jakarta EE 10            | Desarrollo de aplicaciones empresariales |
+| Servlets                 | Gestión de peticiones HTTP |
+| JSP                      | Generación dinámica de contenido |
+| MySQL 8                  | Sistema gestor de base de datos |
+| JDBC                     | Conexión entre Java y MySQL |
+| Maven                    | Gestión de dependencias y compilación |
+| GlassFish 7              | Servidor de aplicaciones |
+| HTML5                    | Estructura de interfaces |
+| CSS3                     | Diseño de la interfaz |
+| JavaScript               | Funcionalidades del cliente |
+
+---
+
+# 🏗 Arquitectura
+
+El proyecto utiliza el patrón de diseño MVC (Modelo \- Vista \- Controlador).
+
+Usuario
+
+   │
+
+   ▼
+
+Vista (JSP)
+
+   │
+
+   ▼
+
+Controladores (Servlets)
+
+   │
+
+   ▼
+
+DAO
+
+   │
+
+   ▼
+
+MySQL
+
+### Modelo (Model)
+
+Representa las entidades de negocio:
+
+- Usuario
+- Cliente
+- Habitacion
+- Reserva
+
+### Vista (View)
+
+Interfaces JSP utilizadas para la interacción con el usuario.
+
+### Controlador (Controller)
+
+Servlets encargados de procesar solicitudes y coordinar la comunicación entre las vistas y la base de datos.
+
+### DAO
+
+Clases responsables de realizar operaciones CRUD sobre MySQL.
+
+---
+
+# 📋 Requisitos del Sistema
+
+- Java JDK 21 o superior
+- Apache NetBeans 25
+- Eclipse GlassFish 7
+- Maven
+- MySQL Server 8
+- MySQL Workbench (opcional)
+
+---
+
+# ⚙️ Instalación
+
+## 1\. Clonar el repositorio
+
+git clone [https://github.com/difer1742/Hotel\-\-los\-\-\-chiguiros.git](https://github.com/difer1742/Hotel--los---chiguiros.git)
+
+Ingresar al proyecto:
+
+cd Hotel\-\-los\-\-\-chiguiros
+
+---
+
+## 2\. Crear base de datos
+
+CREATE DATABASE hotel\_chiguiros;
+
+Seleccionar la base de datos:
+
+USE hotel\_chiguiros;
+
+---
+
+## 3\. Ejecutar script SQL
+
+Ejecutar el archivo:
+
+database/scripts.sql
+
+Este script crea las tablas necesarias para el sistema.
+
+---
+
+## 4\. Configurar conexión
+
+Editar:
+
+src/main/java/com/hotel\_los\_chiguiros/config/Conexion.java
+
+Configurando:
+
+private static final String URL =
+
+        "jdbc:mysql://localhost:3306/hotel\_chiguiros";
+
+private static final String USER =
+
+        "root";
+
+private static final String PASSWORD =
+
+        "123456";
+
+---
+
+## 5\. Configurar GlassFish
+
+Desde NetBeans:
 
 Services
-└── Servers
-    └── Add Server
+
+ └── Servers
+
+      └── Add Server
+
 Seleccionar:
 
 GlassFish Server 7
-4. Crear Base de Datos
-CREATE DATABASE hotel_chiguiros;
-Seleccionar:
 
-USE hotel_chiguiros;
-🗄️ Modelo de Datos
-Actualmente el sistema cuenta con las siguientes entidades:
+---
 
-Roles
-Permite gestionar permisos para:
+## 6\. Ejecutar el proyecto
 
-Administrador
-Recepcionista
-Empleado
-Usuarios
-Controla el acceso al sistema.
+Run Project
+
+---
+
+# 🗄 Modelo de Datos
+
+Actualmente el sistema incluye las siguientes entidades:
+
+## Usuarios
+
+Gestiona el acceso al sistema.
 
 Campos principales:
 
-id_usuario
-usuario
-password
-id_rol
-id_empleado
-estado
-Empleados
-Información laboral del personal del hotel.
+- id\_usuario
+- usuario
+- password
+- estado
 
-Clientes
-Información de huéspedes y visitantes.
+---
 
-Habitaciones
-Control de disponibilidad, precios y tipos de habitación.
+## Clientes
 
-Reservas
-Registro de hospedajes y asignación de habitaciones.
+Información de huéspedes.
 
-🎯 Funcionalidades Implementadas
-✅ Login Visual
-Desarrollado con:
+Campos principales:
 
-HTML5
-CSS3
-Características:
+- id\_cliente
+- nombres
+- apellidos
+- documento
+- telefono
+- correo
 
-Validación HTML
-Campos requeridos
-Diseño responsive
-✅ Conexión a Base de Datos
-Implementada mediante:
+---
 
-DriverManager.getConnection()
-Características:
+## Habitaciones
 
-JDBC
-Conexión a MySQL
-Manejo de excepciones
-Validación de conexión
-✅ Arquitectura MVC
-Estructura actual:
+Información de habitaciones del hotel.
 
-com.hotel_los_chiguiros
+Campos principales:
+
+- id\_habitacion
+- numero\_habitacion
+- tipo
+- precio
+- estado
+
+---
+
+## Reservas
+
+Registro de hospedajes.
+
+Campos principales:
+
+- id\_reserva
+- id\_cliente
+- id\_habitacion
+- fecha\_ingreso
+- fecha\_salida
+- estado
+
+---
+
+# ✅ Funcionalidades Implementadas
+
+## Login
+
+- Validación de usuarios.
+- Conexión a MySQL.
+- Acceso al dashboard.
+
+---
+
+## Gestión de Habitaciones
+
+- Registrar habitación.
+- Listar habitaciones.
+- Editar habitación.
+- Eliminar habitación.
+
+---
+
+## Gestión de Clientes
+
+- Registrar cliente.
+- Listar clientes.
+- Editar cliente.
+- Eliminar cliente.
+
+---
+
+## Gestión de Reservas
+
+- Registrar reserva.
+- Listar reservas.
+- Editar reserva.
+- Eliminar reserva.
+- Relación Cliente\-Habitación mediante JOIN.
+
+---
+
+# 📁 Estructura Actual del Proyecto
+
+com.hotel\_los\_chiguiros
 
 ├── config
+
+│   └── Conexion.java
+
+│
+
 ├── controller
+
+│   ├── LoginServlet.java
+
+│   ├── PruebaConexion.java
+
+│   └── PruebaLogin.java
+
+│
+
+├── controller.clientes
+
+│   ├── ClienteServlet.java
+
+│   ├── EditarClienteServlet.java
+
+│   ├── EliminarClienteServlet.java
+
+│   └── ListarClientesServlet.java
+
+│
+
+├── controller.habitaciones
+
+│   ├── HabitacionServlet.java
+
+│   ├── EditarHabitacionServlet.java
+
+│   ├── EliminarHabitacionServlet.java
+
+│   └── ListarHabitacionesServlet.java
+
+│
+
+├── controller.reservas
+
+│   ├── CrearReservaServlet.java
+
+│   ├── ReservaServlet.java
+
+│   ├── EditarReservaServlet.java
+
+│   ├── EliminarReservaServlet.java
+
+│   └── ListarReservasServlet.java
+
+│
+
 ├── dao
+
+│   ├── UsuarioDAO.java
+
+│   ├── ClienteDAO.java
+
+│   ├── HabitacionDAO.java
+
+│   └── ReservaDAO.java
+
+│
+
 └── model
-✅ Modelo Usuario
-Clase:
 
-Usuario.java
-Responsable de representar los usuarios del sistema.
+    ├── Usuario.java
 
-✅ UsuarioDAO
-Clase:
+    ├── Cliente.java
 
-UsuarioDAO.java
-Permite:
+    ├── Habitacion.java
 
-Consultar usuarios
-Validar credenciales
-Acceso seguro a la base de datos
-✅ LoginServlet
-Clase:
+    └── Reserva.java
 
-LoginServlet.java
-Responsable de:
+---
 
-Recibir credenciales
-Consultar usuarios
-Validar acceso
-Redireccionar al Dashboard
-✅ Dashboard Administrativo
-Acceso exitoso después del Login.
+# 🔒 Seguridad Implementada
 
-Página actual:
+- Uso de PreparedStatement.
+- Validación básica de formularios.
+- Separación de responsabilidades mediante MVC.
+- Manejo de excepciones.
 
-dashboard.html
-📁 Estructura Actual del Proyecto
-hotel_los_chiguiros
+---
 
-├── src
-│
-├── main
-│   │
-│   ├── java
-│   │
-│   │   └── com.hotel_los_chiguiros
-│   │       │
-│   │       ├── config
-│   │       ├── controller
-│   │       ├── dao
-│   │       └── model
-│   │
-│   └── webapp
-│       │
-│       ├── admin
-│       ├── cliente
-│       ├── css
-│       ├── empleados
-│       ├── habitaciones
-│       ├── img
-│       ├── js
-│       ├── layouts
-│       ├── login
-│       ├── reservas
-│       │
-│       ├── dashboard.html
-│       └── index.html
-│
-└── pom.xml
-🔒 Seguridad Implementada
-Validación de formularios HTML
-Prepared Statements
-Prevención básica de SQL Injection
-Manejo de excepciones
-Arquitectura MVC
-Separación de responsabilidades por capas
-🚧 Roadmap del Proyecto
-✅ Módulo 1
-Login
-Dashboard Administrativo
-🔲 Módulo 2 - Gestión de Habitaciones
-Registrar habitaciones
-Editar habitaciones
-Consultar habitaciones
-Eliminar habitaciones
-🔲 Módulo 3 - Gestión de Clientes
-Registrar clientes
-Actualizar información
-Consultar historial
-🔲 Módulo 4 - Gestión de Reservas
-Crear reservas
-Modificar reservas
-Cancelar reservas
-Consultar disponibilidad
-🔲 Módulo 5 - Gestión de Empleados
-Registrar empleados
-Gestión de usuarios
-Roles y permisos
-🔲 Módulo 6 - Gestión de Turnos
-Programación de horarios
-Malla de turnos
-Calendario laboral
-🔲 Módulo 7 - Nómina
-Liquidación salarial
-Horas extras
-Descuentos
-Reportes
-🌐 Repositorio
-GitHub:
+# ⚠️ Mejoras Futuras
 
-https://github.com/difer1742/Hotel--los---chiguiros
+- Implementación de HttpSession.
+- Restricción de acceso al Dashboard.
+- Encriptación de contraseñas.
+- Gestión de empleados.
+- Gestión de turnos.
+- Gestión de nómina.
+- Dashboard dinámico.
+- Reportes administrativos.
 
-👨‍💻 Autor
-Diego Fernando Cardozo Polania
+---
 
-GitHub: https://github.com/difer1742
+# 📊 Estado del Proyecto
 
-Proyecto desarrollado para la digitalización y gestión administrativa del Hotel Los Chigüiros, ubicado en la Vereda Pompeya, Villavicencio (Meta), Colombia.
+## Funcionalidades Implementadas
 
-📌 Estado Actual
-✅ Proyecto configurado
+### Login
 
-✅ GlassFish funcionando
+- ✅ Inicio de sesión
+- ✅ Validación de usuarios
 
-✅ Base de datos MySQL conectada
+### Habitaciones
 
-✅ Arquitectura MVC implementada
+- ✅ Crear
+- ✅ Listar
+- ✅ Editar
+- ✅ Eliminar
 
-✅ Login funcional conectado a MySQL
+### Clientes
 
-✅ Dashboard operativo
+- ✅ Crear
+- ✅ Listar
+- ✅ Editar
+- ✅ Eliminar
 
-✅ Repositorio GitHub publicado
+### Reservas
 
-🚀 Próximo desarrollo: CRUD completo de Habitaciones.
+- ✅ Crear
+- ✅ Listar
+- ✅ Editar
+- ✅ Eliminar
+
+---
+
+## Funcionalidades Planificadas
+
+### Empleados
+
+- ⬜ Registrar
+- ⬜ Editar
+- ⬜ Eliminar
+
+### Turnos
+
+- ⬜ Programación de horarios
+- ⬜ Malla de turnos
+
+### Nómina
+
+- ⬜ Liquidación salarial
+- ⬜ Horas extras
+- ⬜ Reportes
+
+---
+
+# 🌐 Repositorio GitHub
+
+[https://github.com/difer1742/Hotel\-\-los\-\-\-chiguiros](https://github.com/difer1742/Hotel--los---chiguiros)
+
+---
+
+# 👨‍💻 Autor
+
+**Diego Fernando Cardozo Polania**
+
+Proyecto desarrollado para apoyar la digitalización de los procesos administrativos del Hotel Los Chigüiros, Vereda Pompeya, Villavicencio (Meta), Colombia.
+
+
