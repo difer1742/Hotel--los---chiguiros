@@ -33,9 +33,11 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit thi
 
             <ul>
 
-                <li><a href="../dashboard/dashboard.html">
-                    Dashboard
-                </a></li>
+                <li>
+                     <a href="<%= request.getContextPath() %>/dashboard/dashboard.jsp">
+                Dashboard
+                    </a>
+                </li>
 
                 <li><a href="#">
                     Habitaciones

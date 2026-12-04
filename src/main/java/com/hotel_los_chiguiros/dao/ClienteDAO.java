@@ -216,10 +216,18 @@ public class ClienteDAO {
 
         }catch(Exception e){
 
-            System.out.println(
-                    "Error al eliminar Cliente "
-                    + e.getMessage());
+            if(e.getMessage().contains(
+            "foreign key constraint")){
 
+                        System.out.println(
+                            "Cliente con reservas asociadas");
+
+                    }else{
+
+                    System.out.println(
+                        "Error al eliminar Cliente "
+                        + e.getMessage());
+               }
             return false;
         }
     }

@@ -39,10 +39,21 @@ public class EliminarHabitacionServlet extends HttpServlet {
         HabitacionDAO dao =
                 new HabitacionDAO();
 
+        boolean eliminado =
         dao.eliminarHabitacion(habitacion);
 
-        response.sendRedirect(
-                request.getContextPath()
-                + "/ListarHabitacionesServlet?mensaje=eliminado");
+            if(eliminado){
+
+                response.sendRedirect(
+                        request.getContextPath()
+                        + "/ListarHabitacionesServlet?mensaje=eliminado");
+
+            }else{
+
+                response.sendRedirect(
+                        request.getContextPath()
+                        + "/ListarHabitacionesServlet?mensaje=conreservas");
+            }
+
     }
 }

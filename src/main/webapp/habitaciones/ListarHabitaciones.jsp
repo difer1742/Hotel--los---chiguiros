@@ -28,9 +28,9 @@
             <ul>
 
                 <li>
-                    <a href="<%= request.getContextPath() %>/habitaciones/../dashboard/dashboard.html">
-                        Dashboard
-                    </a>
+                     <a href="<%= request.getContextPath() %>/dashboard/dashboard.jsp">
+                    Dashboard
+                     </a>
                 </li>
 
                 <li>
@@ -59,10 +59,20 @@
 
                     <%
                     }
+                     if("conreservas".equals(mensaje)){
+                        %>
 
+                        <script>
+                            alert(
+                                "❌ No es posible eliminar la habitacion  porque tiene reservas registradas."
+                            );
+                        </script>
+
+                        <%
+                            }
                     if("actualizado".equals(mensaje)){
                     %>
-
+                    }
                     <script>
                         alert("✅ Habitación actualizada correctamente");
                     </script>

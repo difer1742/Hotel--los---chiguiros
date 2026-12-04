@@ -8,7 +8,7 @@ import com.hotel_los_chiguiros.dao.UsuarioDAO;
 import com.hotel_los_chiguiros.model.Usuario;
 
 import java.io.IOException;
-
+import jakarta.servlet.http.HttpSession;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -37,7 +37,11 @@ public class LoginServlet  extends HttpServlet{
         
         if (usuarioEncontrado != null){
             
-            response.sendRedirect("dashboard/dashboard.html");
+           HttpSession sesion= request.getSession();
+           
+           sesion.setAttribute("usuario", usuarioEncontrado);
+           
+           response.sendRedirect(request.getContextPath()+"/dashboard/dashboard.jsp");
         }else {
             response.getWriter().println(
                         "<h1> Usuario o contraseña Incorrectos ");

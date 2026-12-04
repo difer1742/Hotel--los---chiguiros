@@ -1,3 +1,11 @@
+<%-- 
+    Document   : login
+    Created on : 3/12/2026, 7:32:27 p. m.
+    Author     : cdieg
+--%>
+
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<!DOCTYPE html>
 <!DOCTYPE html>
 <!--
 Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license

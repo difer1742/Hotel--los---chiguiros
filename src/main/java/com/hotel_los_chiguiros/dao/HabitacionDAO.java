@@ -240,10 +240,18 @@ public class HabitacionDAO {
 
         }catch(Exception e){
 
-            System.out.println(
-                    "Error al eliminar habitación: "
-                    + e.getMessage());
+           if(e.getMessage().contains(
+            "foreign key constraint")){
 
+                        System.out.println(
+                            "Habitacion con reservas asociadas");
+
+                    }else{
+
+                    System.out.println(
+                        "Error al eliminar Habitacion "
+                        + e.getMessage());
+               }
             return false;
         }
     }

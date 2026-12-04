@@ -24,9 +24,9 @@
             <ul>
 
                 <li>
-                    <a href="<%= request.getContextPath() %>/cliente/../dashboard/dashboard.html">
-                        Dashboard
-                    </a>
+                     <a href="<%= request.getContextPath() %>/dashboard/dashboard.jsp">
+                Dashboard
+             </a>
                 </li>
 
                 <li>

@@ -39,11 +39,21 @@ public class EliminarClientesServlet extends HttpServlet {
         ClienteDAO dao =
                 new ClienteDAO();
 
+        boolean eliminado =
         dao.eliminarCliente(cliente);
 
-        response.sendRedirect(
-                request.getContextPath()
-                + "/ListarClientesServlet?mensaje=eliminado");
+            if(eliminado){
+
+                response.sendRedirect(
+                        request.getContextPath()
+                        + "/ListarClientesServlet?mensaje=eliminado");
+
+            }else{
+
+                response.sendRedirect(
+                        request.getContextPath()
+                        + "/ListarClientesServlet?mensaje=conreservas");
+            }
     }
 }
 

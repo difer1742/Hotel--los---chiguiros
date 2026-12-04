@@ -1,9 +1,27 @@
+<%-- 
+    Document   : dashboard
+    Created on : 3/12/2026, 7:14:16 p. m.
+    Author     : cdieg
+--%>
+
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
-<!--
-Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
-Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit this template
--->
-<html>
+<%
+
+System.out.println(
+        "SESSION USUARIO = "
+        + session.getAttribute("usuario"));
+   
+if(session.getAttribute("usuario") == null){
+
+    response.sendRedirect(
+        request.getContextPath()
+        + "/login/login.jsp");
+
+    return;
+}
+%>
+<<html>
     <head>
         <title>DASHBOARD</title>
         <meta charset="UTF-8">
@@ -26,7 +44,9 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit thi
                 <li><a href="#">Turnos</a></li>
                 <li><a href="#">Nómina</a></li>
                 <li><a href="#">Reportes</a></li>
-                <li><a href="#">Cerrar Sesión</a></li>
+                <li><a href="<%= request.getContextPath() %>/CerrarSesionServlet">
+                    Cerrar Sesión
+                </a></li>
             </ul>
 
         </aside>

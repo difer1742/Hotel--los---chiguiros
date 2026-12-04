@@ -23,8 +23,8 @@
             <ul>
 
                 <li>
-                    <a href="<%= request.getContextPath() %>/cliente/../dashboard/dashboard.html">
-                        Dashboard
+                     <a href="<%= request.getContextPath() %>/dashboard/dashboard.jsp">
+                Dashboard
                     </a>
                 </li>
 
@@ -54,6 +54,17 @@
 
                     <%
                     }
+                    if("conreservas".equals(mensaje)){
+                        %>
+
+                        <script>
+                            alert(
+                                "❌ No es posible eliminar el cliente porque tiene reservas registradas."
+                            );
+                        </script>
+
+                        <%
+}
 
                     if("actualizado".equals(mensaje)){
                     %>
