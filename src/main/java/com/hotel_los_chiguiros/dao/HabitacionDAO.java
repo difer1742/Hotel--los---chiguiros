@@ -255,4 +255,24 @@ public class HabitacionDAO {
             return false;
         }
     }
+    public int contarHabitaciones(){
+        int total=0;
+        
+        try{
+            Connection con= Conexion.conectar();
+            
+            String sql="Select count(*) as total from habitaciones";
+            
+            PreparedStatement ps= con.prepareStatement(sql);
+            
+            ResultSet rs= ps.executeQuery();
+            
+            if(rs.next()){
+                total=rs.getInt("total");
+            }
+        }catch(Exception e){
+         System.out.println("error al contar las habitacion" +e.getMessage());
+        }
+        return total;
+    }
 }

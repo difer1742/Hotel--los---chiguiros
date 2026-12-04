@@ -23,7 +23,7 @@
             <ul>
 
                 <li>
-                     <a href="<%= request.getContextPath() %>/dashboard/dashboard.jsp">
+                     <a href="<%= request.getContextPath() %>/DashboardServlet">
                 Dashboard
                     </a>
                 </li>

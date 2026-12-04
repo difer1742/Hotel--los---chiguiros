@@ -41,7 +41,7 @@ public class LoginServlet  extends HttpServlet{
            
            sesion.setAttribute("usuario", usuarioEncontrado);
            
-           response.sendRedirect(request.getContextPath()+"/dashboard/dashboard.jsp");
+           response.sendRedirect(request.getContextPath()+"/DashboardServlet");
         }else {
             response.getWriter().println(
                         "<h1> Usuario o contraseña Incorrectos ");

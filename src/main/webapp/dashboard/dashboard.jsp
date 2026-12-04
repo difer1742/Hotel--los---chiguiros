@@ -26,7 +26,7 @@ if(session.getAttribute("usuario") == null){
         <title>DASHBOARD</title>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="../css/dashboard.css">
+        <link rel="stylesheet" href="<%= request.getContextPath() %>/css/dashboard.css">
     </head>
     <body>
          <div class="contenedor">
@@ -37,9 +37,9 @@ if(session.getAttribute("usuario") == null){
 
             <ul>
                 <li><a href="#">Dashboard</a></li>
-                <li><a href="../ListarHabitacionesServlet">Gestion de Habitaciones</a></li>
-                <li><a href="../ListarReservasServlet">Gestion de Reservas</a></li>
-                <li><a href="../ListarClientesServlet">Gestion de Clientes</a></li>
+                <li><a href="<%= request.getContextPath()%>/ListarHabitacionesServlet">Gestion de Habitaciones</a></li>
+                <li><a href="<%= request.getContextPath()%>/ListarReservasServlet">Gestion de Reservas</a></li>
+                <li><a href="<%= request.getContextPath()%>/ListarClientesServlet">Gestion de Clientes</a></li>
                 <li><a href="#">Empleados</a></li>
                 <li><a href="#">Turnos</a></li>
                 <li><a href="#">Nómina</a></li>
@@ -59,17 +59,23 @@ if(session.getAttribute("usuario") == null){
 
                 <div class="card">
                     <h3>Habitaciones</h3>
-                    <p>0</p>
+                    <p><%= request.getAttribute(
+                        "total_habitaciones") %>
+                    </p>
                 </div>
 
                 <div class="card">
                     <h3>Reservas</h3>
-                    <p>0</p>
+                    <p><%= request.getAttribute(
+                        "total_reservas") %>
+                    </p>
                 </div>
 
                 <div class="card">
                     <h3>Clientes</h3>
-                    <p>0</p>
+                    <p><%= request.getAttribute(
+                        "total_clientes") %>
+                    </p>
                 </div>
 
                 <div class="card">

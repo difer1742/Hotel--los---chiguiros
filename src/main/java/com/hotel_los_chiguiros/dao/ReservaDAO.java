@@ -222,5 +222,25 @@ public class ReservaDAO {
             return false;
         }
     }
+    public int contarReservas(){
+        int total=0;
+        
+        try{
+            Connection con=Conexion.conectar();
+            
+            String sql="select count(*) as total from reservas";
+            
+            PreparedStatement ps = con.prepareStatement(sql);
+            
+            ResultSet rs= ps.executeQuery();
+            
+            if(rs.next()){
+                total=rs.getInt("total");
+            }
+        }catch (Exception e){
+            System.out.println("Error al Contar Reservas" + e.getMessage());
+        }
+        return total;
+    }
     
 }

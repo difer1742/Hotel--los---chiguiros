@@ -231,4 +231,24 @@ public class ClienteDAO {
             return false;
         }
     }
+     public int contarClientes(){
+        int total=0;
+        
+        try{
+            Connection con= Conexion.conectar();
+            
+            String sql="select count(*) as total from clientes";
+            
+            PreparedStatement ps= con.prepareStatement(sql);
+            
+            ResultSet rs= ps.executeQuery();
+            
+            if(rs.next()){
+                total=rs.getInt("total");
+            }
+        }catch(Exception e){
+            System.out.println("Error al contar Clientes"+e.getMessage());
+        }
+        return total;
+    }
 }
