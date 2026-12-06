@@ -40,7 +40,7 @@ if(session.getAttribute("usuario") == null){
                 <li><a href="<%= request.getContextPath()%>/ListarHabitacionesServlet">Gestion de Habitaciones</a></li>
                 <li><a href="<%= request.getContextPath()%>/ListarReservasServlet">Gestion de Reservas</a></li>
                 <li><a href="<%= request.getContextPath()%>/ListarClientesServlet">Gestion de Clientes</a></li>
-                <li><a href="#">Empleados</a></li>
+                <li><a href="<%= request.getContextPath()%>/ListarEmpleadosServlet">Gestion de Empleados</a></li>
                 <li><a href="#">Turnos</a></li>
                 <li><a href="#">Nómina</a></li>
                 <li><a href="#">Reportes</a></li>
@@ -80,7 +80,9 @@ if(session.getAttribute("usuario") == null){
 
                 <div class="card">
                     <h3>Empleados</h3>
-                    <p>0</p>
+                    <p><%=request.getAttribute(
+                            "total_empleados")%>
+                     </p>
                 </div>
 
             </div>
